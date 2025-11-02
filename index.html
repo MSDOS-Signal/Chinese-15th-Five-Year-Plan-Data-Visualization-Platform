@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <title>十五五规划展示</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/extension/bmap.min.js"></script>
+</head>
+<body>
+    <!-- 背景粒子效果容器 -->
+    <div id="particles-js"></div>
+    
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 头部标题区域 -->
+        <header class="header">
+            <div class="header-content">
+                <h1>中华人民共和国国民经济和社会发展第十五个五年规划纲要</h1>
+                <h2>Chinese 15th Five-Year Plan Data Visualization Platform</h2>
+                <div class="subtitle">展现社会主义现代化强国风采 · 弘扬中国特色社会主义制度优势</div>
+                <div class="time-display" id="current-time"></div>
+            </div>
+            <div class="header-decoration">
+                <div class="decoration-line"></div>
+                <div class="decoration-line"></div>
+                <div class="decoration-line"></div>
+            </div>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 左侧控制面板 -->
+            <aside class="control-panel">
+                <div class="panel-section">
+                    <h3>规划重点领域</h3>
+                    <ul class="focus-areas">
+                        <li>科技创新</li>
+                        <li>数字经济</li>
+                        <li>绿色发展</li>
+                        <li>民生福祉</li>
+                        <li>国家安全</li>
+                    </ul>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>关键技术突破</h3>
+                    <div class="tech-indicators">
+                        <div class="indicator">
+                            <span class="label">人工智能</span>
+                            <div class="progress-bar">
+                                <div class="progress ai-progress"></div>
+                            </div>
+                        </div>
+                        <div class="indicator">
+                            <span class="label">云计算</span>
+                            <div class="progress-bar">
+                                <div class="progress cloud-progress"></div>
+                            </div>
+                        </div>
+                        <div class="indicator">
+                            <span class="label">量子计算</span>
+                            <div class="progress-bar">
+                                <div class="progress quantum-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>核心城市群</h3>
+                    <div class="city-clusters">
+                        <button class="cluster-btn active" data-cluster="jingjinji">京津冀</button>
+                        <button class="cluster-btn" data-cluster="yangtze">长三角</button>
+                        <button class="cluster-btn" data-cluster="pearl">粤港澳</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 中央地图区域 -->
+            <section class="map-container">
+                <div id="china-map" class="map-chart"></div>
+                <div class="map-overlay">
+                    <div class="overlay-card">
+                        <h3>雄安新区发展指数</h3>
+                        <div class="statistic">87.5<span class="unit">分</span></div>
+                        <p>国家级新区建设示范</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右侧数据面板 -->
+            <aside class="data-panel">
+                <div class="panel-section">
+                    <h3>经济发展指标</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">6.5<span class="unit">%</span></div>
+                            <div class="stat-label">GDP年均增长率</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">120<span class="unit">万亿</span></div>
+                            <div class="stat-label">经济总量</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">85<span class="unit">%</span></div>
+                            <div class="stat-label">常住人口城镇化率</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">3.2<span class="unit">亿吨</span></div>
+                            <div class="stat-label">粮食产量</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>前沿技术突破</h3>
+                    <div class="tech-achievements">
+                        <div class="achievement">
+                            <div class="icon">🤖</div>
+                            <div class="desc">人工智能</div>
+                            <div class="number">95%</div>
+                            <div class="tech-progress">
+                                <div class="tech-bar ai-bar"></div>
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="icon">☁️</div>
+                            <div class="desc">云计算</div>
+                            <div class="number">88%</div>
+                            <div class="tech-progress">
+                                <div class="tech-bar cloud-bar"></div>
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="icon">⚛️</div>
+                            <div class="desc">量子计算</div>
+                            <div class="number">72%</div>
+                            <div class="tech-progress">
+                                <div class="tech-bar quantum-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- 底部信息栏 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>展现社会主义现代化强国风采 · 弘扬中国特色社会主义制度优势</p>
+                <p>© 2024 国家发展改革委 · 数据来源：国家统计局</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 粒子效果库 -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
